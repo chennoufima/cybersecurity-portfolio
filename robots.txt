@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://chennoufima.github.io/sitemap.xml
+Host: https://chennoufima.github.io
