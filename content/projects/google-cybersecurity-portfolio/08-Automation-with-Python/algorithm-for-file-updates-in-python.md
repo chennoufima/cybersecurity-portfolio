@@ -1,5 +1,5 @@
 ---
-title: "Python Automation: Updating Access Control Lists (ACL)"
+title: "Algorithm for file updates in Python"
 date: "2026-12-24"
 category: "Python Automation & Access Control"
 tags:
@@ -11,33 +11,133 @@ tags:
 author: "Mohamed Aymen Chennoufi"
 ---
 
-# Python Automation: Updating Access Control Lists (ACL)
+# Algorithm for file updates in Python
+
 **Analyst:** Mohamed Aymen Chennoufi  
 **Course:** Google Cybersecurity Professional Certificate — Automate Cybersecurity Tasks with Python  
 **Repository:** [chennoufima.github.io/cybersecurity-portfolio](https://chennoufima.github.io/cybersecurity-portfolio/#projects)
 
 ---
 
-## 📝 Project Description
+## Project description
 
-As a security professional at a health care company, I developed a Python script to automate the management of an "allow list" (`allow_list.txt`) for restricted network assets containing personal patient records. Access to the restricted subnetwork is controlled by employee IP addresses, and revoked addresses are tracked in a separate `remove_list`. The goal was to create an efficient, repeatable process for removing unauthorized IP addresses from the security file, ensuring that the organization's access controls remain up-to-date and consistently enforce least privilege without manual intervention.
-
----
-
-## ⚙️ The Automation Logic
-
-The script follows a structured algorithm to manage the `allow_list.txt` file:
-
-1. **Open the file** containing the current allow list using a `with` statement and `open()` in read mode (`"r"`).
-2. **Read the content** with `.read()` and convert it into a string stored in `ip_addresses`.
-3. **Convert the string into a list** using `.split()` for easier element-level manipulation.
-4. **Iterate through the remove list** with a `for` loop (`for element in remove_list:`) to identify IPs that no longer belong.
-5. **Update the list** by checking membership (`if element in ip_addresses:`) and removing matching IPs using `.remove(element)`. *(This works safely because there are no duplicate IP addresses in the `ip_addresses` list.)*
-6. **Overwrite the original file** by converting the revised list back into a newline-separated string with `"\n".join(ip_addresses)`, reopening `allow_list.txt` in write mode (`"w"`), and saving it with `.write()`.
+As a security professional at a health care company, I am responsible for regularly updating a file that controls which employees can access restricted content, specifically personal patient records. Employee access to the restricted subnetwork is managed through an IP address allow list stored in a text file called `allow_list.txt`. Whenever access must be revoked, those IP addresses are listed in a separate `remove_list`. To replace error-prone manual updates and maintain least-privilege access, I built a Python algorithm that opens `allow_list.txt`, reads and parses its contents, removes any IP addresses found on `remove_list`, and writes the revised allow list back to the file.
 
 ---
 
-## 🐍 The Python Script
+## Open the file that contains the allow list
+
+To start, I assign the filename `"allow_list.txt"` to the `import_file` variable so it can be referenced consistently throughout the script. I then use a `with` statement alongside the `open()` function in read mode (`"r"`) to open the file safely and assign the file object to the variable `file`.
+
+```python
+import_file = "allow_list.txt"
+
+with open(import_file, "r") as file:
+```
+
+> **Note for screenshots:** Insert a screenshot of your **Task 2 code cell only** (not the markdown directions) here:  
+> `![Task 2 - Open the file that contains the allow list](./images/task2-open-file.png)`
+
+**Syntax, functions, and keywords:**
+* `import_file = "allow_list.txt"`: Assigns the string containing the file name to the `import_file` variable.
+* `with`: A keyword that manages the file resource and automatically closes it as soon as the indented block finishes executing, helping prevent errors and resource leaks.
+* `open(import_file, "r")`: Calls the `open()` function with two arguments—the file name variable (`import_file`) and `"r"` to specify read-only mode.
+* `as file`: Assigns the opened file object to the variable `file` while working inside the `with` statement.
+
+---
+
+## Read the file contents
+
+Inside the `with` statement, I use the `.read()` method on `file` to convert the entire contents of `allow_list.txt` into a single string and store it in the variable `ip_addresses`.
+
+```python
+    ip_addresses = file.read()
+```
+
+> **Note for screenshots:** Insert a screenshot of your **Task 3 code cell only** here:  
+> `![Task 3 - Read the file contents](./images/task3-read-file.png)`
+
+**Syntax, functions, and keywords:**
+* `.read()`: A method applied to the `file` object that extracts all text from the file and returns it as a string.
+* `ip_addresses`: Stores the returned string so it can be modified after the `with` block closes the file.
+
+---
+
+## Convert the string into a list
+
+In order to remove individual IP addresses from the allow list, they need to be stored as separate elements in a list rather than in a single string. I apply the `.split()` method to `ip_addresses` and reassign the resulting list back to `ip_addresses`.
+
+```python
+ip_addresses = ip_addresses.split()
+```
+
+> **Note for screenshots:** Insert a screenshot of your **Task 4 code cell only** here:  
+> `![Task 4 - Convert the string into a list](./images/task4-split-string.png)`
+
+**Syntax, functions, and keywords:**
+* `.split()`: A string method that, when called with no arguments, splits the string at whitespace characters (spaces, tabs, and newlines) and returns a list of substrings, turning each IP address into its own list element.
+* `ip_addresses = ...`: Reassigns the variable from a string (`str`) to a list (`list`) so individual IP addresses can be evaluated and removed.
+
+---
+
+## Iterate through the remove list
+
+A second list named `remove_list` holds all IP addresses that must be removed from `ip_addresses`. To check each address on `remove_list`, I set up a `for` loop header using `element` as the loop variable.
+
+```python
+for element in remove_list:
+```
+
+> **Note for screenshots:** Insert a screenshot of your **Task 5 code cell only** here:  
+> `![Task 5 - Iterate through the remove list](./images/task5-for-loop.png)`
+
+**Syntax, functions, and keywords:**
+* `for`: A keyword that starts an iterative statement, repeating the indented loop body once for each item in a sequence.
+* `element`: The loop variable that holds the current IP address from `remove_list` during each iteration.
+* `in remove_list:`: Specifies the iterable list to step through, followed by a colon (`:`) to open the loop body.
+
+---
+
+## Remove IP addresses that are on the remove list
+
+Inside the `for` loop, I add an `if` conditional statement to verify whether `element` is present in `ip_addresses`. When it is, I apply the `.remove()` method to `ip_addresses` to delete that IP address.
+
+```python
+    if element in ip_addresses:
+        ip_addresses.remove(element)
+```
+
+> **Note for screenshots:** Insert a screenshot of your **Task 6 code cell only** here:  
+> `![Task 6 - Remove IP addresses that are on the remove list](./images/task6-remove-ip.png)`
+
+**Syntax, functions, and keywords:**
+* `if element in ip_addresses:`: Evaluates whether the current `element` from `remove_list` exists in `ip_addresses` before trying to delete it, which prevents Python from raising a `ValueError` if an address is missing.
+* `.remove(element)`: A list method that deletes the specified value from `ip_addresses`. Applying the `.remove()` method in this way is possible because there are no duplicates in the `ip_addresses` list.
+
+---
+
+## Update the file with the revised list of IP addresses
+
+After removing the unauthorized IP addresses from `ip_addresses`, I convert the list back into a string using `.join()` applied to `"\n"` so that each IP address is placed on its own new line. I then use a second `with` statement with `open(import_file, "w")` and the `.write()` method to overwrite `allow_list.txt` with the updated string.
+
+```python
+ip_addresses = "\n".join(ip_addresses)
+
+with open(import_file, "w") as file:
+    file.write(ip_addresses)
+```
+
+> **Note for screenshots:** Insert a screenshot of your **Task 7 code cell only** here:  
+> `![Task 7 - Update the file with the revised list of IP addresses](./images/task7-update-file.png)`
+
+**Syntax, functions, and keywords:**
+* `"\n".join(ip_addresses)`: Joins every element in the `ip_addresses` list into a single string, inserting a newline character (`\n`) between elements to preserve the line-by-line file layout.
+* `with open(import_file, "w") as file:`: Opens the file assigned to `import_file` in write mode (`"w"`), clearing its existing contents so it can be replaced safely.
+* `file.write(ip_addresses)`: Writes the revised `ip_addresses` string to `allow_list.txt`, completing the update.
+
+---
+
+## Complete Algorithm (Tasks 2–7 Combined)
 
 ```python
 # Assign the file name to a variable
@@ -70,71 +170,6 @@ print("Access Control List updated successfully.")
 
 ---
 
-## 🔍 Step-by-Step Breakdown & Code Explanations
+## Summary
 
-### 1. Open the File That Contains the Allow List
-```python
-import_file = "allow_list.txt"
-
-with open(import_file, "r") as file:
-```
-![Task 2 - Open the allow list file](./images/task2-open-file.png)
-
-* `import_file = "allow_list.txt"`: Stores the file path as a string so the algorithm remains reusable.
-* `with`: Automatically closes the file once the indented block finishes, preventing resource leaks or corruption.
-* `open(import_file, "r")`: Opens the file in read-only mode (`"r"`).
-* `as file`: Assigns the opened file object to the temporary variable `file`.
-
-### 2. Read the File Contents
-```python
-    ip_addresses = file.read()
-```
-![Task 3 - Read the file contents](./images/task3-read-file.png)
-
-* `.read()`: Reads the entire content of `file` and returns it as a single string.
-* `ip_addresses`: Stores the returned string for processing after the `with` block closes.
-
-### 3. Convert the String into a List
-```python
-ip_addresses = ip_addresses.split()
-```
-![Task 4 - Convert string into a list](./images/task4-split-string.png)
-
-* `.split()`: Splits the string on whitespace (spaces, tabs, newlines) and returns a list where each IP address is a separate element, converting `ip_addresses` from `str` to `list`.
-
-### 4. Iterate Through the Remove List
-```python
-for element in remove_list:
-```
-![Task 5 - Iterate through the remove list](./images/task5-for-loop.png)
-
-* `for element in remove_list:`: Iterates over every revoked IP address in `remove_list`, assigning the current item to the loop variable `element`.
-
-### 5. Remove IP Addresses That Are on the Remove List
-```python
-    if element in ip_addresses:
-        ip_addresses.remove(element)
-```
-![Task 6 - Remove unauthorized IP addresses](./images/task6-remove-ip.png)
-
-* `if element in ip_addresses:`: Verifies membership before removal to avoid a `ValueError` if an IP is not present.
-* `.remove(element)`: Deletes the matching IP address from `ip_addresses`. Applying `.remove()` in this way is possible because there are no duplicates in the `ip_addresses` list.
-
-### 6. Update the File with the Revised List of IP Addresses
-```python
-ip_addresses = "\n".join(ip_addresses)
-
-with open(import_file, "w") as file:
-    file.write(ip_addresses)
-```
-![Task 7 - Rewrite the allow list file](./images/task7-update-file.png)
-
-* `"\n".join(ip_addresses)`: Joins list elements back into a single string, separating each IP address with a newline character (`\n`).
-* `with open(import_file, "w") as file:`: Reopens `allow_list.txt` in write mode (`"w"`), clearing the previous contents.
-* `file.write(ip_addresses)`: Writes the sanitized list back to the file, completing the update.
-
----
-
-## ✅ Summary
-
-I created a Python algorithm that automates the removal of unauthorized IP addresses from `allow_list.txt` to protect sensitive patient records. The workflow opens the file in read mode (`"r"`) using a `with` statement and `open()`, reads its contents into a string with `.read()`, and converts that string into a list via `.split()`. Next, a `for` loop iterates through `remove_list`, using an `if` conditional and `.remove()` to eliminate matching unauthorized entries from `ip_addresses`. Finally, the algorithm rejoins the cleaned list with `"\n".join()` and overwrites the original file using a second `with` statement in write mode (`"w"`) along with `.write()`. By automating this access control task, organizations minimize manual errors, maintain accurate allow lists, and consistently enforce least-privilege network access.
+I created a Python algorithm that automates updating `allow_list.txt` by removing unauthorized IP addresses to protect personal patient records. The script starts by opening the file in read mode (`"r"`) with a `with` statement and the `open()` function, extracting its contents into a string via `.read()`, and converting that string into a list using `.split()`. Next, a `for` loop iterates through every IP address in `remove_list`, using an `if` conditional and the `.remove()` method to delete matching addresses from `ip_addresses`. Finally, the algorithm converts the revised list back into a newline-separated string with `"\n".join()` and overwrites `allow_list.txt` using a second `with` statement in write mode (`"w"`) together with `.write()`. Automating this workflow reduces manual errors, keeps access control lists accurate, and consistently enforces least-privilege access.
